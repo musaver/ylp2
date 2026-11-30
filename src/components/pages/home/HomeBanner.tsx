@@ -83,9 +83,9 @@ export const HOME_BANNER: HomeBannerContent = {
     label: "come together to serve society",
   },
   image: {
-    src: "/images/youthlink/hero-reading-712.jpg",
+    src: "/images/youthlink/hero-image.png",
     srcSet:
-      "/images/youthlink/hero-reading-512.jpg 512w, /images/youthlink/hero-reading-712.jpg 712w",
+      "/images/youthlink/hero-image.png 512w, /images/youthlink/hero-image.png 712w",
     alt: "Young man reading at a shelf of Islamic books",
     width: 712,
     height: 788,
