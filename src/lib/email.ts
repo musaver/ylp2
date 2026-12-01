@@ -52,21 +52,25 @@ function buildBodies({ subject, from, fields }: FormEmail) {
     `Subject: ${subject}`,
     "",
     "Message Body:",
-    ...fields.map((field) => `${field.label}: ${field.value}`),
     "",
+    // Label on its own line, answer below it, blank line between fields so long answers stay readable.
+    ...fields.flatMap((field) => [`${field.label}:`, field.value || "-", ""]),
     "--",
     footer,
   ].join("\n");
 
   const line = (label: string, value: string) =>
     `<div><strong>${escapeHtml(label)}:</strong> ${escapeHtml(value).replace(/\n/g, "<br>")}</div>`;
+  const block = (label: string, value: string) =>
+    `<div style="margin:0 0 16px"><div><strong>${escapeHtml(label)}:</strong></div><div>${
+      value ? escapeHtml(value).replace(/\n/g, "<br>") : "-"
+    }</div></div>`;
   const html = `<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.7;color:#111">
 ${line("From", sender)}
 ${line("Subject", subject)}
 <br>
-<div><strong>Message Body:</strong></div>
-${fields.map((field) => line(field.label, field.value)).join("\n")}
-<br>
+<div style="margin:0 0 12px"><strong>Message Body:</strong></div>
+${fields.map((field) => block(field.label, field.value)).join("\n")}
 <div style="color:#777">--<br>${escapeHtml(footer)}</div>
 </div>`;
 
