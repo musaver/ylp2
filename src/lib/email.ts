@@ -61,16 +61,19 @@ function buildBodies({ subject, from, fields }: FormEmail) {
 
   const line = (label: string, value: string) =>
     `<div><strong>${escapeHtml(label)}:</strong> ${escapeHtml(value).replace(/\n/g, "<br>")}</div>`;
+  // Real <br> line breaks (not CSS margins) so the blank line between fields survives when the
+  // email is copied and pasted into WhatsApp or another plain-text app.
   const block = (label: string, value: string) =>
-    `<div style="margin:0 0 16px"><div><strong>${escapeHtml(label)}:</strong></div><div>${
+    `<strong>${escapeHtml(label)}:</strong><br>${
       value ? escapeHtml(value).replace(/\n/g, "<br>") : "-"
-    }</div></div>`;
+    }<br><br>`;
   const html = `<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.7;color:#111">
 ${line("From", sender)}
 ${line("Subject", subject)}
 <br>
-<div style="margin:0 0 12px"><strong>Message Body:</strong></div>
+<div><strong>Message Body:</strong><br><br>
 ${fields.map((field) => block(field.label, field.value)).join("\n")}
+</div>
 <div style="color:#777">--<br>${escapeHtml(footer)}</div>
 </div>`;
 
